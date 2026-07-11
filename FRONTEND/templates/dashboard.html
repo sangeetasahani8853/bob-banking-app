@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ── Welcome heading ──────────────────────────────────────────────────── -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0">Welcome back, <span class="text-primary">{{ customer['full_name'] }}</span>!</h2>
+    <p class="text-muted mb-0 small">Here is your account summary.</p>
+  </div>
+</div>
+
+<!-- ── Account balance card ─────────────────────────────────────────────── -->
+<div class="card border-primary mb-4 shadow-sm">
+  <div class="card-body text-center py-4">
+    <p class="text-muted mb-1 small text-uppercase letter-spacing-1">Current Balance</p>
+    <p class="balance-amount mb-0">${{ "%.2f"|format(customer['balance']) }}</p>
+  </div>
+</div>
+
+<!-- ── Transaction forms (side-by-side on desktop, stacked on mobile) ───── -->
+<div class="row g-4">
+
+  <!-- Deposit card -->
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">💰 Deposit Funds</h5>
+      </div>
+      <div class="card-body">
+        <p class="text-muted small mb-3">Add money to your account instantly.</p>
+        <form action="{{ url_for('deposit') }}" method="post" novalidate>
+          <div class="mb-3">
+            <label for="deposit-amount" class="form-label fw-semibold">Amount (USD)</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input
+                type="number"
+                id="deposit-amount"
+                name="amount"
+                class="form-control"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success">
+              Deposit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div><!-- /.col Deposit -->
+
+  <!-- Withdraw card -->
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0">💸 Withdraw Funds</h5>
+      </div>
+      <div class="card-body">
+        <p class="text-muted small mb-3">Withdraw cash from your available balance.</p>
+        <form action="{{ url_for('withdraw') }}" method="post" novalidate>
+          <div class="mb-3">
+            <label for="withdraw-amount" class="form-label fw-semibold">Amount (USD)</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input
+                type="number"
+                id="withdraw-amount"
+                name="amount"
+                class="form-control"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-warning text-dark">
+              Withdraw
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div><!-- /.col Withdraw -->
+
+</div><!-- /.row -->
+
+{% endblock %}

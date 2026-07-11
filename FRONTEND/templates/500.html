@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 text-center mt-5">
+    <h1 class="display-1 fw-bold text-danger">500</h1>
+    <h2 class="mb-3">Something Went Wrong</h2>
+    <p class="text-muted mb-4">
+      An unexpected error occurred on the server. Please try again in a moment.
+      If the problem persists, contact your branch.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+      &larr; Return to Home
+    </a>
+  </div>
+</div>
+{% endblock %}

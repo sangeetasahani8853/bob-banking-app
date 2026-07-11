@@ -1,0 +1,29 @@
+/*
+ * SecureBank — Custom styles
+ * Minimal overrides on top of Bootstrap 5.
+ * All layout, grid, and component styles are handled by Bootstrap.
+ */
+
+/* ── Balance figure on the dashboard ─────────────────────────────────────── */
+.balance-amount {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1d6f3e;          /* deep bank-green */
+    letter-spacing: -0.5px;
+}
+
+/* ── Navbar brand ────────────────────────────────────────────────────────── */
+.navbar-brand {
+    font-size: 1.25rem;
+    letter-spacing: 0.3px;
+}
+
+/* ── Card header accent for the balance card ─────────────────────────────── */
+.card.border-primary .card-body {
+    background-color: #f0f7ff;
+}
+
+/* ── Subtle letter-spacing utility used in balance label ─────────────────── */
+.letter-spacing-1 {
+    letter-spacing: 0.08em;
+}
