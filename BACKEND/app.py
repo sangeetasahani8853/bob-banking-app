@@ -146,6 +146,24 @@ def withdraw():
     """Validate and apply a withdrawal from the customer's account."""
     raw_amount = request.form.get("amount", "").strip()
 
+    # --- Explicit validation checks ---
+    if not raw_amount:
+        flash("Amount is required", "danger")
+        return redirect(url_for("dashboard"))
+
+    try:
+        _amount_check = float(raw_amount)
+    except (ValueError, TypeError):
+        _amount_check = 0
+    if _amount_check <= 0:
+        flash("Amount must be greater than zero", "danger")
+        return redirect(url_for("dashboard"))
+
+    _current_customer = get_customer_by_id(session["customer_id"])
+    if _amount_check > _current_customer["balance"]:
+        flash("Insufficient funds", "danger")
+        return redirect(url_for("dashboard"))
+
     # --- Validation ---
     amount = _parse_positive_amount(raw_amount)
     if amount is None:
